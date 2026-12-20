@@ -1,12 +1,14 @@
 {
   "name": "BasicNeeds",
-  "nickName": {
-    "cn": "基本需求",
-    "en": "Basic Needs"
-  },
-  "version": "0.2.5",
+  "version": "0.6.2",
   "styleFileList": [
-    "style/ui.css"
+    "style/Ban-core.css",
+    "style/Ban-needs.css",
+    "style/Ban-body.css",
+    "style/Ban-household.css",
+    "style/Ban-food.css",
+    "style/Ban-backpack.css",
+    "style/Ban-cheat.css"
   ],
   "scriptFileList": [],
   "scriptFileList_earlyload": [],
@@ -21,20 +23,68 @@
     {
       "modName": "maplebirch",
       "addonName": "maplebirchAddon",
-      "modVersion": ">=5.2.0",
+      "modVersion": ">=5.4.2",
       "params": {
-        "script": ["scripts/main.js"]
+        "script": [
+          "scripts/Ban-core.js",
+          "scripts/Ban-needs.js",
+          "scripts/Ban-body.js",
+          "scripts/Ban-organs.js",
+          "scripts/Ban-water.js",
+          "scripts/Ban-household.js",
+          "scripts/Ban-food.js",
+          "scripts/Ban-travel.js",
+          "scripts/Ban-backpack.js",
+          "scripts/Ban-cheat.js",
+          "scripts/Ban-init.js"
+        ]
       }
+    },
+    {
+      "modName": "TweeReplacer",
+      "addonName": "TweeReplacerAddon",
+      "modVersion": "^1.0.0",
+      "params": [
+        {
+          "passage": "overlayReplace",
+          "findRegex": "<<replace #customOverlayContent>><<journal>><</replace>>\\r?\\n\\s*<</button>>",
+          "regexFlag": "g",
+          "replaceFile": "twee/replace/backpack.twee",
+          "all": true
+        },
+        {
+          "passage": "overlayReplace",
+          "findRegex": "<<widget \"titleJournal\">>\\s*<<setupTabs>>",
+          "regexFlag": "g",
+          "replace": "<<widget \"titleJournal\">>\n\t<<setupTabs 0>>"
+        },
+        {
+          "passage": "overlayReplace",
+          "findRegex": "<<widget \"titlejournalNotes\">>\\s*<<setupTabs>>",
+          "regexFlag": "g",
+          "replace": "<<widget \"titlejournalNotes\">>\n\t<<setupTabs 3>>"
+        },
+        {
+          "passage": "Bus Station",
+          "findRegex": "<<harvesticon>><<link \\[\\[丰收街 \\(0:02\\)\\|Harvest Street\\]\\]>><<pass 2>><</link>>\\s*<br><br>",
+          "regexFlag": "g",
+          "replace": "<<harvesticon>><<link [[丰收街 (0:02)|Harvest Street]]>><<pass 2>><</link>>\n\t\t\t<br><br>\n\t\t\t<<busstationicon>><<link [[长途列车 (0:02)|BasicNeeds Train Board]]>><<run window.bnTrainEnter(\"town\")>><<pass 2>><</link>>\n\t\t\t<br>"
+        }
+      ]
     }
   ],
   "dependenceInfo": [
     {
       "modName": "ModLoader",
-      "version": ">=2.0.0"
+      "version": ">=0.5.12.13"
     },
     {
       "modName": "maplebirch",
-      "version": ">=5.2.0"
+      "version": ">=5.4.2"
+    },
+    {
+      "modName": "TweeReplacer",
+      "version": "^1.0.0"
     }
   ]
 }
